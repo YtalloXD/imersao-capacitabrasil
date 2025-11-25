@@ -80,6 +80,51 @@ function Home() {
         </div>
       </section>
 
+      <section className="applications-section">
+        <div className="applications-content">
+          <span className="section-label">Aplicações</span>
+          <h2>Onde Nossas Tintas Fazem a Diferença</h2>
+          
+          <div className="applications-grid">
+            <div className="application-card">
+              <div className="application-number">01</div>
+              <h3>Indústria Naval</h3>
+              <p>Proteção antiincrustante e anticorrosiva para embarcações em ambientes marinhos agressivos</p>
+            </div>
+            
+            <div className="application-card">
+              <div className="application-number">02</div>
+              <h3>Construção Civil</h3>
+              <p>Revestimentos com proteção UV, ação antimicrobiana e sensores de pH do solo</p>
+            </div>
+            
+            <div className="application-card">
+              <div className="application-number">03</div>
+              <h3>Setor Automotivo</h3>
+              <p>Tintas com alta resistência a riscos, proteção anticorrosiva e propriedades condutoras</p>
+            </div>
+            
+            <div className="application-card">
+              <div className="application-number">04</div>
+              <h3>Áreas Hospitalares</h3>
+              <p>Revestimentos antimicrobianos que inibem proliferação de bactérias e vírus</p>
+            </div>
+            
+            <div className="application-card">
+              <div className="application-number">05</div>
+              <h3>Eletrônica</h3>
+              <p>Tintas condutoras de eletricidade para aplicações em circuitos e componentes</p>
+            </div>
+            
+            <div className="application-card">
+              <div className="application-number">06</div>
+              <h3>Agricultura</h3>
+              <p>Sensores inteligentes de corrosão e pH para monitoramento de solo e estruturas</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="about-section">
         <div className="about-content">
           <h2>Quem Somos</h2>
