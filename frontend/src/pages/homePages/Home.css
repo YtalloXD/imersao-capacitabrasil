@@ -10,15 +10,22 @@
   --cor-texto-secundario: #4A5568; 
   --cor-label: #2E4F2C; 
   --cor-link: #2E4F2C; 
-  --cor-icones: #A3C69D;
+  --cor-icones: #1F1F1F;
+  --cor-icones-hover: #4CAF50;
 }
 
 .home-wrapper {
   width: 100%;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Hero Section */
+section {
+  width: 100%;
+  display: block;
+}
+
 .hero-section {
   display: flex;
   align-items: center;
@@ -543,76 +550,345 @@
   }
 }
 
+}
+
+/* Seção About Simples */
+.about-section {
+  padding: 80px 60px;
+  background: var(--cor-fundo-card);
+  border-bottom: 1px solid rgba(76, 175, 80, 0.1);
+}
+
+.about-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about-content h2 {
+  font-size: 2.8rem;
+  color: var(--cor-texto-principal);
+  margin: 0 0 30px 0;
+  font-weight: 800;
+}
+
+.about-content p {
+  font-size: 1.05rem;
+  color: var(--cor-texto-secundario);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* Seção Missão e Visão */
+.mission-vision-section {
+  padding: 80px 60px;
+  background: white;
+}
+
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mission-card, .vision-card {
+  background: var(--cor-fundo-card);
+  padding: 40px;
+  border-radius: 20px;
+  border-left: 4px solid var(--cor-destaque);
+}
+
+.mission-card h3, .vision-card h3 {
+  font-size: 1.5rem;
+  color: var(--cor-texto-principal);
+  margin-bottom: 15px;
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.mission-card p, .vision-card p {
+  color: var(--cor-texto-secundario);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* Seção Valores */
+.values-section {
+  padding: 80px 60px;
+  background: var(--cor-gradiente-fundo);
+}
+
+.values-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.values-content h2 {
+  font-size: 2.8rem;
+  color: var(--cor-texto-principal);
+  margin: 0 0 50px 0;
+  font-weight: 800;
+  text-align: center;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.value-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.value-card:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.value-card h4 {
+  font-size: 1.3rem;
+  color: var(--cor-texto-principal);
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.value-card p {
+  color: var(--cor-texto-secundario);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Seção Competências Técnicas */
+.capabilities-section {
+  padding: 80px 60px;
+  background: white;
+}
+
+.capabilities-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.capabilities-content h2 {
+  font-size: 2.8rem;
+  color: var(--cor-texto-principal);
+  margin: 0 0 50px 0;
+  font-weight: 800;
+  text-align: center;
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.capability-item {
+  background: var(--cor-fundo-card);
+  padding: 35px;
+  border-radius: 20px;
+  border-top: 4px solid var(--cor-destaque);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.capability-item:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+.capability-icon {
+  color: var(--cor-destaque);
+  margin-bottom: 15px;
+  display: block;
+}
+
+.capability-item h4 {
+  font-size: 1.1rem;
+  color: var(--cor-texto-principal);
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* Seção Aplicações */
+.applications-section {
+  padding: 80px 60px;
+  background: var(--cor-fundo-card);
+}
+
+.applications-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.applications-content h2 {
+  font-size: 2.8rem;
+  color: var(--cor-texto-principal);
+  margin: 0 0 50px 0;
+  font-weight: 800;
+  text-align: center;
+}
+
+.applications-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.application-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 150px;
+}
+
+.application-card:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.application-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  margin-bottom: 10px;
+}
+
+.application-card h3 {
+  font-size: 1.1rem;
+  color: var(--cor-texto-principal);
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Seção Diferenciais */
+.diferentials-section {
+  padding: 80px 60px;
+  background: white;
+}
+
+.diferentials-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.diferentials-content h2 {
+  font-size: 2.8rem;
+  color: var(--cor-texto-principal);
+  margin: 0 0 50px 0;
+  font-weight: 800;
+  text-align: center;
+}
+
+.diferentials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.diferential-card {
+  background: var(--cor-fundo-card);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.diferential-card:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.diferential-card h3 {
+  font-size: 1.2rem;
+  color: var(--cor-texto-principal);
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.diferential-card p {
+  color: var(--cor-texto-secundario);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Responsivo */
 @media (max-width: 768px) {
   .hero-section {
     flex-direction: column;
     padding: 100px 30px 50px;
-    text-align: center;
-    min-height: auto;
-  }
-
-  .hero-text {
-    max-width: 100%;
   }
 
   .hero-text h1 {
-    font-size: 2.5rem;
-  }
-
-  .hero-text h2 {
-    font-size: 1.3rem;
-  }
-
-  .hero-description {
-    font-size: 1rem;
-  }
-
-  .hero-ctas {
-    justify-content: center;
-  }
-
-  .hero-image {
-    width: 100%;
-  }
-
-  .hero-image img {
-    max-width: 100%;
-  }
-
-  .stats-container {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-  }
-
-  .technology-section, .applications-section, .about-section, .cta-section {
-    padding: 60px 30px;
-  }
-
-  .tech-content h2, .applications-content h2, .about-content h2, .cta-content h2 {
     font-size: 2.2rem;
   }
 
-  .benefits-grid, .applications-grid {
+  .about-section, .mission-vision-section, .values-section,
+  .capabilities-section, .applications-section, .diferentials-section {
+    padding: 60px 30px;
+  }
+
+  .mission-vision-grid {
     grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .values-grid, .capabilities-grid, .diferentials-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
+  }
+
+  .applications-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .about-content h2, .values-content h2, .capabilities-content h2,
+  .applications-content h2, .diferentials-content h2 {
+    font-size: 2.2rem;
   }
 }
 
 @media (max-width: 480px) {
-  .hero-section {
-    padding: 90px 20px 40px;
+  .about-section, .mission-vision-section, .values-section,
+  .capabilities-section, .applications-section, .diferentials-section {
+    padding: 40px 20px;
   }
 
-  .hero-text h1 {
-    font-size: 2rem;
-  }
-
-  .stats-container {
+  .mission-vision-grid, .values-grid, .capabilities-grid, .diferentials-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .btn-primary, .btn-secondary, .btn-cta {
-    width: 100%;
-    justify-content: center;
+  .applications-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-content h2, .values-content h2, .capabilities-content h2,
+  .applications-content h2, .diferentials-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .mission-card, .vision-card, .value-card, .capability-item, .application-card, .diferential-card {
+    padding: 25px;
   }
 }
