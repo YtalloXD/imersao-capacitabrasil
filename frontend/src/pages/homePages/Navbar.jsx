@@ -34,12 +34,14 @@ function Navbar() {
   return (
     <nav className={`navbar ${hidden ? "navbar_hidden" : ""}`}>
       <div className="navbar_left">
-        <div className="navbar_logo">Logo</div>
+        <div className="navbar_logo">
+          <img src="/logo.png" alt="Logo" className="navbar_logo_img" />
+        </div>
       </div>
 
       <div className="navbar_center">
         <ul className="navbar_links">
-          <li><a href="/home">InÃ­cio</a></li>
+          <li><a href="/home">Início</a></li>
           <li><a href="#Imagens">Imagens</a></li>
           <li><a href="#Fale conosco">Fale conosco</a></li>
         </ul>
