@@ -324,6 +324,48 @@ exports.resetPassword = async (req, res) => {
   }
 };
 
+//Função que muda a senha de um usuário já logado
+exports.resetPasswordLogged = async (req, res) => {
+  try {
+    const userId = req.user.id; 
+    const { senhaAtual, novaSenha } = req.body;
+
+    if (!senhaAtual || !novaSenha) {
+      return res.status(400).json({
+        error: "Parâmetros obrigatórios: senhaAtual e novaSenha."
+      });
+    }
+
+    const usuarioExistente = await prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!usuarioExistente) {
+      return res.status(404).json({ error: "Usuário não encontrado." });
+    }
+
+    const senhaAtualCorreta = await bcrypt.compare(senhaAtual, usuarioExistente.senha);
+
+    if (!senhaAtualCorreta) {
+      return res.status(400).json({ error: "Senha atual incorreta." });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const novaSenhaHash = await bcrypt.hash(novaSenha, salt);
+
+    await prisma.user.update({
+      where: { id: userId },
+      data: { senha: novaSenhaHash },
+    });
+
+    return res.json({ message: "Senha alterada com sucesso!" });
+
+  } catch (error) {
+    console.error("ERRO NO CHANGE PASSWORD:", error);
+    return res.status(500).json({ error: "Erro interno no servidor." });
+  }
+};
+
 function gerarSenhaAleatoria(tamanho) {
   const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   let senha = "";
