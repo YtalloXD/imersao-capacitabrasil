@@ -21,17 +21,17 @@ app.get("/", (req, res) => {
   res.send("Servidor funcionando!");
 });
 
-// Importar rotas
 const authRoutes = require("./authCR/authRoutes");
 const consultoriaRoutes = require("./consultoriaCR/consultoriaRoutes");
 const usersRoutes = require("./UsersCR/UsersRoutes");
 const rolesRoutes = require("./RolesCR/RolesRoutes");
+const projetoRoutes = require("./ProjetoCR/projetoRoutes");
 
-// Usar rotas
 app.use("/", authRoutes); 
 app.use('/api/consultorias', consultoriaRoutes);
 app.use("/users", authMiddleware, usersRoutes);
 app.use("/roles", authMiddleware, rolesRoutes);
+app.use("/api/projetos", projetoRoutes);
 
 // Middlewares de erro 
 app.use(notFound);

@@ -41,26 +41,12 @@
   background: white;
   color: var(--cor-texto-principal);
   margin-bottom: 10px;
-  color-scheme: light dark;
 }
 
 .rs-input:focus {
   outline: none;
   border-color: var(--cor-destaque);
   box-shadow: 0 0 0 4px var(--cor-destaque-foco-sombra);
-}
-
-@media (prefers-color-scheme: dark) {
-  .rs-input {
-    background: #1a1a1a;
-    color: #ffffff;
-    border-color: #404040;
-  }
-
-  .rs-input:focus {
-    border-color: var(--cor-destaque);
-    background: #2a2a2a;
-  }
 }
 
 .erro {

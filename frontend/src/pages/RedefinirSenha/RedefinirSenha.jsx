@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import api from "../../services/api";
+import "../Login.css";
 import "./RedefinirSenha.css";
 
 export default function RedefinirSenha() {

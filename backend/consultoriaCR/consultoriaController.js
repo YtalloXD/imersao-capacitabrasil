@@ -1,6 +1,6 @@
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
-const { enviarNotificacoes } = require('./emailService');
+const { enviarNotificacoes, enviarNotificacaoMudancaStatus } = require('./emailService');
 
 const criarConsultoria = async (req, res, next) => {
   try {
@@ -164,10 +164,34 @@ const atualizarStatus = async (req, res, next) => {
       });
     }
 
+    // Guarda o status anterior para comparação
+    const statusAnterior = consultoriaExistente.status;
+
     const consultoria = await prisma.consultoria.update({
       where: { id },
-      data: { status }
+      data: { status },
+      include: {
+        responsavel: {
+          select: {
+            id: true,
+            nome: true,
+            email: true
+          }
+        }
+      }
     });
+
+    // Envia notificação se o status mudou
+    if (statusAnterior !== status) {
+      const alteradoPor = req.user?.nome || req.user?.email || 'Sistema';
+      const resultadoNotificacao = await enviarNotificacaoMudancaStatus(
+        consultoria,
+        statusAnterior,
+        status,
+        alteradoPor
+      );
+      console.log('Resultado notificação mudança de status:', resultadoNotificacao);
+    }
 
     res.status(200).json({
       success: true,
@@ -196,7 +220,8 @@ const atualizarConsultoria = async (req, res, next) => {
       });
     }
 
-    // Se responsavelId foi fornecido, validar se o usuário existe
+    const statusAnterior = consultoriaExistente.status;
+
     if (responsavelId) {
       const usuarioExistente = await prisma.user.findUnique({
         where: { id: responsavelId }
@@ -229,6 +254,18 @@ const atualizarConsultoria = async (req, res, next) => {
         }
       }
     });
+
+    // Envia notificação se o status mudou
+    if (status !== undefined && statusAnterior !== status) {
+      const alteradoPor = req.user?.nome || req.user?.email || 'Sistema';
+      const resultadoNotificacao = await enviarNotificacaoMudancaStatus(
+        consultoria,
+        statusAnterior,
+        status,
+        alteradoPor
+      );
+      console.log('Resultado notificação mudança de status:', resultadoNotificacao);
+    }
 
     res.status(200).json({
       success: true,

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Mail, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import './RecuperarSenha.css'
+import '../Login.css';
+import './RecuperarSenha.css';
 
 export default function RecuperarSenha() {
   const navigate = useNavigate();
@@ -14,7 +15,11 @@ export default function RecuperarSenha() {
     setError('');
     setLoading(true);
 
+    console.log('🚀 Iniciando requisição...', { email });
+
     try {
+      console.log('📤 Enviando request para:', 'http://localhost:3000/api/forgot-password');
+      
       const response = await fetch('http://localhost:3000/api/forgot-password', {
         method: 'POST',
         headers: {
@@ -23,19 +28,32 @@ export default function RecuperarSenha() {
         body: JSON.stringify({ email }),
       });
 
+      console.log('📥 Response recebida:', {
+        status: response.status,
+        ok: response.ok,
+        statusText: response.statusText
+      });
+
       const data = await response.json();
+      console.log('📦 Data recebida:', data);
 
       if (!response.ok) {
-
+        console.error('❌ Erro na resposta:', data.error);
         throw new Error(data.error || 'Algo deu errado');
       }
 
+      console.log('✅ Sucesso! Navegando para verificar-codigo...');
+      console.log('📧 Email sendo passado:', email);
+      
       navigate('/verificar-codigo', { state: { email } });
-
+      console.log('🎯 Navigate chamado!');
+      
     } catch (err) {
+      console.error('💥 ERRO CAPTURADO:', err);
+      console.error('Stack trace:', err.stack);
       setError(err.message || 'Erro ao enviar código. Tente novamente.');
     } finally {
-
+      console.log('🏁 Finally executado, setLoading(false)');
       setLoading(false);
     }
   };
@@ -72,6 +90,7 @@ export default function RecuperarSenha() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="seu@email.com"
                 required
+                disabled={loading}
               />
             </div>
           </div>

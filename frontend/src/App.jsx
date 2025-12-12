@@ -17,6 +17,7 @@ import ConfiguracaoAdmin from "./pages/ConfiguracaoAdmin/ConfiguracaoAdmin";
 import FormConsultoria from "./pages/FormConsultoria/FormConsultoria";
 import ConsultoriasList from "./pages/Consultorias/ConsultoriasList";
 import Home from "./pages/homePages/Home";
+import ProjectsScreen from "./pages/Projetos/ProjectsScreen"
 
 function App() {
   return (
@@ -93,6 +94,15 @@ function App() {
               <ConfiguracaoAdmin />
             </ProtectedRoute>
           }
+        />
+
+        <Route 
+        path="/menu/projetos"
+        element={
+          <ProtectedRoute requiredPermission={"projects:view_own"}>
+            <ProjectsScreen/>
+          </ProtectedRoute>
+        }
         />
 
         <Route path="*" element={<Navigate to="/" replace />} />

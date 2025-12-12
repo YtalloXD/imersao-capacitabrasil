@@ -351,8 +351,100 @@ const enviarNotificacoes = async (consultoria) => {
   };
 };
 
+
+const STATUS_CONFIG = {
+  pendente: {
+    label: 'Pendente',
+    cor: '#FFA500',
+    mensagemCliente: 'Sua solicitação está aguardando análise.',
+    mensagemEquipe: 'Nova solicitação aguardando análise.'
+  },
+  em_atendimento: {
+    label: 'Em Atendimento',
+    cor: '#3498db',
+    mensagemCliente: 'Sua solicitação está sendo analisada por nossa equipe.',
+    mensagemEquipe: 'Consultoria em processo de atendimento.'
+  },
+  confirmada: {
+    label: 'Confirmada',
+    cor: '#27ae60',
+    mensagemCliente: 'Sua consultoria foi confirmada! Em breve entraremos em contato.',
+    mensagemEquipe: 'Consultoria confirmada com o cliente.'
+  },
+  concluida: {
+    label: 'Concluída',
+    cor: '#2ecc71',
+    mensagemCliente: 'Sua consultoria foi concluída. Agradecemos a confiança!',
+    mensagemEquipe: 'Consultoria finalizada com sucesso.'
+  },
+  cancelada: {
+    label: 'Cancelada',
+    cor: '#e74c3c',
+    mensagemCliente: 'Sua solicitação foi cancelada. Entre em contato para mais informações.',
+    mensagemEquipe: 'Consultoria cancelada.'
+  }
+};
+
+
+const enviarNotificacaoMudancaStatus = async (consultoria, statusAnterior, statusNovo, alteradoPor = null) => {
+  const resultados = {
+    cliente: { success: false, error: null },
+    equipe: { success: false, error: null }
+  };
+
+  // Não envia notificação se o status não mudou
+  if (statusAnterior === statusNovo) {
+    console.log('Status não mudou, notificação não enviada.');
+    return resultados;
+  }
+
+  try {
+    const transporter = getEmailTransporter();
+
+    try {
+      await transporter.sendMail({
+        from: `"${process.env.EMAIL_FROM_NAME || 'Sistema de Consultorias'}" <${process.env.EMAIL_USER}>`,
+        to: consultoria.email,
+        subject: `Atualização da sua Consultoria - ${STATUS_CONFIG[statusNovo]?.label || statusNovo}`,
+        html: templateMudancaStatusCliente(consultoria, statusAnterior, statusNovo),
+      });
+      console.log(`✅ Notificação de status enviada para cliente: ${consultoria.email}`);
+      resultados.cliente = { success: true };
+    } catch (error) {
+      console.error('❌ Erro ao enviar notificação para cliente:', error.message);
+      resultados.cliente = { success: false, error: error.message };
+    }
+
+    if (process.env.EMAIL_ADMIN) {
+      try {
+        await transporter.sendMail({
+          from: `"${process.env.EMAIL_FROM_NAME || 'Sistema de Consultorias'}" <${process.env.EMAIL_USER}>`,
+          to: process.env.EMAIL_ADMIN,
+          subject: `[Status Alterado] Consultoria ${consultoria.empresa} - ${STATUS_CONFIG[statusNovo]?.label || statusNovo}`,
+          html: templateMudancaStatusEquipe(consultoria, statusAnterior, statusNovo, alteradoPor),
+        });
+        console.log(`✅ Notificação de status enviada para equipe: ${process.env.EMAIL_ADMIN}`);
+        resultados.equipe = { success: true };
+      } catch (error) {
+        console.error('❌ Erro ao enviar notificação para equipe:', error.message);
+        resultados.equipe = { success: false, error: error.message };
+      }
+    } else {
+      console.warn('⚠️ EMAIL_ADMIN não configurado - notificação para equipe não enviada');
+      resultados.equipe = { success: false, error: 'EMAIL_ADMIN não configurado' };
+    }
+
+  } catch (error) {
+    console.error('❌ Erro geral ao enviar notificações:', error.message);
+  }
+
+  return resultados;
+};
+
 module.exports = {
   enviarEmailCliente,
   enviarEmailEquipe,
   enviarNotificacoes,
+  enviarNotificacaoMudancaStatus,
+  STATUS_CONFIG
 };

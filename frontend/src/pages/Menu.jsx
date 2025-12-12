@@ -60,6 +60,14 @@ export default function Menu() {
       description: "Gerencie usuários e permissões",
       path: "/menu/config-admin",
       permission: "users:view_all" 
+    },
+    {
+      id: "projetos",
+      icon: FileText,
+      title: "Projetos",
+      description: "Gerencie seus projetos de P&D",
+      path: "/menu/projetos",
+      permission: "projects:view_own" 
     }
   ];
 

@@ -100,37 +100,54 @@
   color: var(--cor-label);
 }
 
-.toggle-password {
-  position: absolute;
-  right: 12px;
-  cursor: pointer;
-  color: var(--cor-icones);
-  transition: color 0.2s ease;
-}
-
-.toggle-password:hover {
-  color: var(--cor-destaque);
-}
-
 .input-wrapper {
   position: relative;
-  display: flex;
-  align-items: center;
 }
 
 .input-icon {
   position: absolute;
-  left: 12px;
-  color: var(--cor-icones);
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #4CAF50;
   pointer-events: none;
+  z-index: 1;
 }
 
-.input-wrapper input {
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #4CAF50;
+  z-index: 2;
+}
+
+.toggle-password:hover {
+  color: var(--cor-destaque-hover);
+}
+
+/* Estilos específicos para cada tipo de input */
+.input-wrapper input[type="email"],
+.input-wrapper input[type="text"] {
   width: 100%;
-  padding: 14px 12px 14px 44px; 
+  padding: 14px 16px 14px 48px;
   border: 2px solid var(--cor-borda-input);
-  border-radius: 10px; 
-  font-size: 16px; 
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.2s;
+  box-sizing: border-box;
+  background: white;
+  color: var(--cor-texto-principal);
+}
+
+.input-wrapper input[type="password"] {
+  width: 100%;
+  padding: 14px 48px 14px 48px;
+  border: 2px solid var(--cor-borda-input);
+  border-radius: 10px;
+  font-size: 16px;
   transition: all 0.2s;
   box-sizing: border-box;
   background: white;
@@ -189,6 +206,7 @@
     padding: 30px;
     border-radius: 16px;
   }
+  
   .register-header h1 {
     font-size: 28px;
   }
@@ -198,7 +216,10 @@
   .register-card {
     padding: 20px;
   }
-  .input-wrapper input {
+  
+  .input-wrapper input[type="email"],
+  .input-wrapper input[type="text"],
+  .input-wrapper input[type="password"] {
     font-size: 14px;
   }
 }
