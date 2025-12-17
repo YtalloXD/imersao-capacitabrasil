@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Navbar.css";
-import api from "../../services/api";  
+import api from "../../services/api";
 
 function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const navigate = useNavigate();
 
-  const user = api.auth.getCurrentUser();  
+  const user = api.auth.getCurrentUser();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,25 +41,25 @@ function Navbar() {
 
       <div className="navbar_center">
         <ul className="navbar_links">
-          <li><a href="/home">Início</a></li>
-          <li><a href="#Imagens">Imagens</a></li>
-          <li><a href="#Fale conosco">Fale conosco</a></li>
+          <li>
+            <a href="/home">InÃ­cio</a>
+          </li>
+          <li>
+            <a href="#servicos">Imagens</a>
+          </li>
+          <li>
+            <a href="#Fale conosco">Fale conosco</a>
+          </li>
         </ul>
       </div>
 
       <div className="navbar_right">
         {user ? (
-          <button
-            className="navbar_button"
-            onClick={() => navigate("/menu")}
-          >
+          <button className="navbar_button" onClick={() => navigate("/menu")}>
             Voltar ao Menu
           </button>
         ) : (
-          <button
-            className="navbar_button"
-            onClick={() => navigate("/login")}
-          >
+          <button className="navbar_button" onClick={() => navigate("/login")}>
             Login/Cadastro
           </button>
         )}

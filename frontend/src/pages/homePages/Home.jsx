@@ -24,22 +24,20 @@ function Home() {
     <div className="home-wrapper">
       <Navbar />
 
-      <main className="hero-section" id="InÃ­cio">
+      <main className="hero-section" id="Início">
         <div className="hero-text">
           <div className="badge-innovation">
             <Sparkles size={16} />
             <span>Pesquisa Aplicada em Nanomateriais</span>
           </div>
-          <h1>CENANOINK - SoluÃ§Ãµes Inovadoras em Nanotecnologia</h1>
-          <h2>
-            Da pesquisa ao produto: soluÃ§Ãµes nanotecnolÃ³gicas sob medida.
-          </h2>
+          <h1>CENANOINK - Soluções Inovadoras em Nanotecnologia</h1>
+          <h2>Da pesquisa ao produto: soluções nanotecnológicas sob medida.</h2>
           <p className="hero-description">
-            A CENanoInk Ã© uma empresa cearense especializada no desenvolvimento
-            de soluÃ§Ãµes tecnolÃ³gicas baseadas em nanotecnologia. Unimos
-            conhecimento cientÃ­fico, criatividade e visÃ£o estratÃ©gica para
-            entregar soluÃ§Ãµes que agregam valor real para empresas,
-            indÃºstrias e instituiÃ§Ãµes de pesquisa.
+            A CENanoInk é uma empresa cearense especializada no desenvolvimento
+            de soluções tecnológicas baseadas em nanotecnologia. Unimos
+            conhecimento científico, criatividade e visão estratégica para
+            entregar soluções que agregam valor real para empresas, indústrias e
+            instituições de pesquisa.
           </p>
           <div className="hero-ctas">
             <button className="btn-primary" onClick={() => navigate("/login")}>
@@ -55,7 +53,7 @@ function Home() {
                   ?.scrollIntoView({ behavior: "smooth" })
               }
             >
-              ConheÃ§a Nossas SoluÃ§Ãµes
+              Conheça Nossas Soluções
             </button>
           </div>
         </div>
@@ -63,7 +61,7 @@ function Home() {
           <div className="image-decoration"></div>
           <img
             src="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fcidadeecia.com.br%2Fwp-content%2Fuploads%2F2023%2F08%2Floja-de-tintas.jpeg&f=1&nofb=1&ipt=05c947fbab335b9a5346710e3d1a98acdbe8dfd1a840353f9115c447a94fbdb5"
-            alt="SoluÃ§Ãµes em Nanotecnologia"
+            alt="Soluções em Nanotecnologia"
           />
         </div>
       </main>
@@ -74,29 +72,29 @@ function Home() {
             <div className="stat-icon">
               <Microscope size={32} />
             </div>
-            <h3>Pesquisa CientÃ­fica</h3>
-            <p>Metodologias rigorosas e foco em resultados aplicÃ¡veis</p>
+            <h3>Pesquisa Científica</h3>
+            <p>Metodologias rigorosas e foco em resultados aplicáveis</p>
           </div>
           <div className="stat-item">
             <div className="stat-icon">
               <Lightbulb size={32} />
             </div>
             <h3>Desenvolvimento de Produtos</h3>
-            <p>FormulaÃ§Ãµes inovadoras e personalizadas</p>
+            <p>Formulações inovadoras e personalizadas</p>
           </div>
           <div className="stat-item">
             <div className="stat-icon">
               <BookOpen size={32} />
             </div>
             <h3>Consultoria Especializada</h3>
-            <p>Suporte tÃ©cnico e cientÃ­fico completo</p>
+            <p>Suporte técnico e científico completo</p>
           </div>
           <div className="stat-item">
             <div className="stat-icon">
               <Leaf size={32} />
             </div>
             <h3>Sustentabilidade</h3>
-            <p>SoluÃ§Ãµes ecoeficientes e responsÃ¡veis</p>
+            <p>Soluções ecoeficientes e responsáveis</p>
           </div>
         </div>
       </section>
@@ -105,18 +103,18 @@ function Home() {
         <div className="about-content">
           <h2>Quem Somos</h2>
           <p>
-            A CENanoInk Ã© uma empresa cearense dedicada ao desenvolvimento de
-            soluÃ§Ãµes tecnolÃ³gicas baseadas em nanotecnologia. Atuamos na
-            criaÃ§Ã£o de produtos inovadores, consultorias especializadas e
-            projetos de pesquisa cientÃ­fica e aplicada. Nosso propÃ³sito Ã©
-            transformar desafios em oportunidades, oferecendo tecnologias
-            capazes de elevar a performance, a eficiÃªncia e a sustentabilidade
-            de processos e produtos.
+            A CENanoInk é uma empresa cearense dedicada ao desenvolvimento de
+            soluções tecnológicas baseadas em nanotecnologia. Atuamos na criação
+            de produtos inovadores, consultorias especializadas e projetos de
+            pesquisa científica e aplicada. Nosso propósito é transformar
+            desafios em oportunidades, oferecendo tecnologias capazes de elevar
+            a performance, a eficiência e a sustentabilidade de processos e
+            produtos.
           </p>
           <p>
-            Unimos conhecimento cientÃ­fico, criatividade e visÃ£o estratÃ©gica
-            para entregar soluÃ§Ãµes que agregam valor real para empresas,
-            indÃºstrias e instituiÃ§Ãµes de pesquisa.
+            Unimos conhecimento científico, criatividade e visão estratégica
+            para entregar soluções que agregam valor real para empresas,
+            indústrias e instituições de pesquisa.
           </p>
         </div>
       </section>
@@ -124,23 +122,23 @@ function Home() {
       <section className="mission-vision-section">
         <div className="mission-vision-grid">
           <div className="mission-card">
-            <h3>ðŸ“Œ Nossa MissÃ£o</h3>
+            <h3>📌 Nossa Missão</h3>
             <p>
               Agregar valor, funcionalidade e sustentabilidade aos produtos e
               processos de nossos clientes, por meio do desenvolvimento de
-              soluÃ§Ãµes inovadoras que impulsionem a competitividade, a
-              eficiÃªncia e o compromisso com a responsabilidade socioambiental.
+              soluções inovadoras que impulsionem a competitividade, a
+              eficiência e o compromisso com a responsabilidade socioambiental.
             </p>
           </div>
 
           <div className="vision-card">
-            <h3>ðŸ“Œ Nossa VisÃ£o</h3>
+            <h3>📌 Nossa Visão</h3>
             <p>
-              Construir um portfÃ³lio sÃ³lido e diversificado de tecnologias
+              Construir um portfólio sólido e diversificado de tecnologias
               inovadoras que transformem produtos, promovendo um futuro mais
-              eficaz, acessÃ­vel e sustentÃ¡vel para empresas no Brasil e no
-              mundo â€” impulsionando sua competitividade por meio da
-              inovaÃ§Ã£o, da eficÃ¡cia e da reduÃ§Ã£o de custos.
+              eficaz, acessível e sustentável para empresas no Brasil e no mundo
+              — impulsionando sua competitividade por meio da inovação, da
+              eficácia e da redução de custos.
             </p>
           </div>
         </div>
@@ -148,45 +146,43 @@ function Home() {
 
       <section className="values-section">
         <div className="values-content">
-          <h2>ðŸ“Œ Nossos Valores</h2>
+          <h2>📌 Nossos Valores</h2>
           <div className="values-grid">
             <div className="value-card">
-              <h4>ðŸ¤ Ã‰tica</h4>
+              <h4>🤝 Ética</h4>
               <p>
-                Integridade e responsabilidade em todas as decisÃµes, parcerias
-                e entregas.
+                Integridade e responsabilidade em todas as decisões, parcerias e
+                entregas.
               </p>
             </div>
             <div className="value-card">
-              <h4>ðŸ’š Respeito</h4>
+              <h4>💚 Respeito</h4>
               <p>
-                ValorizaÃ§Ã£o de pessoas, ideias, culturas e do meio ambiente.
+                Valorização de pessoas, ideias, culturas e do meio ambiente.
               </p>
             </div>
             <div className="value-card">
-              <h4>âœ… Comprometimento</h4>
+              <h4>✅ Comprometimento</h4>
               <p>
-                Projetos conduzidos com seriedade, excelÃªncia e foco em
+                Projetos conduzidos com seriedade, excelência e foco em
                 resultados.
               </p>
             </div>
             <div className="value-card">
-              <h4>ðŸŽ¨ Criatividade</h4>
-              <p>
-                EstÃ­mulo Ã experimentaÃ§Ã£o e Ã busca por soluÃ§Ãµes originais.
-              </p>
+              <h4>🎨 Criatividade</h4>
+              <p>Estímulo à experimentação e à busca por soluções originais.</p>
             </div>
             <div className="value-card">
-              <h4>ðŸŒ InclusÃ£o</h4>
+              <h4>🌍 Inclusão</h4>
               <p>
                 Ambiente diverso, plural e colaborativo que acolhe e impulsiona
                 talentos.
               </p>
             </div>
             <div className="value-card">
-              <h4>âš¡ InovaÃ§Ã£o</h4>
+              <h4>⚡ Inovação</h4>
               <p>
-                Investimento contÃ­nuo em conhecimento e tecnologia de ponta.
+                Investimento contínuo em conhecimento e tecnologia de ponta.
               </p>
             </div>
           </div>
@@ -195,33 +191,31 @@ function Home() {
 
       <section className="services-section" id="servicos">
         <div className="services-header">
-          <h2>O que Fazemos - TrÃªs Pilares</h2>
-          <p>
-            SoluÃ§Ãµes completas baseadas em nanotecnologia para sua empresa
-          </p>
+          <h2>O que Fazemos - Três Pilares</h2>
+          <p>Soluções completas baseadas em nanotecnologia para sua empresa</p>
         </div>
         <PopularServicesCarousel />
       </section>
 
       <section className="capabilities-section">
         <div className="capabilities-content">
-          <h2>Nossas CompetÃªncias TecnolÃ³gicas</h2>
+          <h2>Nossas Competências Tecnológicas</h2>
           <div className="capabilities-grid">
             <div className="capability-item">
               <Microscope className="capability-icon" size={32} />
-              <h4>Engenharia e ModificaÃ§Ã£o de SuperfÃ­cies</h4>
+              <h4>Engenharia e Modificação de Superfícies</h4>
             </div>
             <div className="capability-item">
               <Zap className="capability-icon" size={32} />
-              <h4>SÃ­ntese de NanopartÃ­culas MetÃ¡licas e NÃ£o MetÃ¡licas</h4>
+              <h4>Síntese de Nanopartículas Metálicas e Não Metálicas</h4>
             </div>
             <div className="capability-item">
               <TrendingUp className="capability-icon" size={32} />
-              <h4>ExfoliaÃ§Ã£o e PurificaÃ§Ã£o de Grafite e Grafeno</h4>
+              <h4>Exfoliação e Purificação de Grafite e Grafeno</h4>
             </div>
             <div className="capability-item">
               <Shield className="capability-icon" size={32} />
-              <h4>FormulaÃ§Ãµes com Propriedades AvanÃ§adas</h4>
+              <h4>Formulações com Propriedades Avançadas</h4>
             </div>
             <div className="capability-item">
               <Leaf className="capability-icon" size={32} />
@@ -229,7 +223,7 @@ function Home() {
             </div>
             <div className="capability-item">
               <Award className="capability-icon" size={32} />
-              <h4>SoluÃ§Ãµes para Alta Performance</h4>
+              <h4>Soluções para Alta Performance</h4>
             </div>
           </div>
         </div>
@@ -237,19 +231,19 @@ function Home() {
 
       <section className="applications-section">
         <div className="applications-content">
-          <h2>ðŸ“Œ Ãreas de AplicaÃ§Ã£o</h2>
+          <h2>📌 Áreas de Aplicação</h2>
           <div className="applications-grid">
             <div className="application-card">
               <div className="application-number">01</div>
-              <h3>IndÃºstria QuÃ­mica</h3>
+              <h3>Indústria Química</h3>
             </div>
             <div className="application-card">
               <div className="application-number">02</div>
-              <h3>AgronegÃ³cio</h3>
+              <h3>Agronegócio</h3>
             </div>
             <div className="application-card">
               <div className="application-number">03</div>
-              <h3>Materiais AvanÃ§ados</h3>
+              <h3>Materiais Avançados</h3>
             </div>
             <div className="application-card">
               <div className="application-number">04</div>
@@ -269,7 +263,7 @@ function Home() {
             </div>
             <div className="application-card">
               <div className="application-number">08</div>
-              <h3>Parcerias AcadÃªmicas</h3>
+              <h3>Parcerias Acadêmicas</h3>
             </div>
           </div>
         </div>
@@ -277,27 +271,27 @@ function Home() {
 
       <section className="diferentials-section">
         <div className="diferentials-content">
-          <h2>ðŸ“Œ Nossos Diferenciais</h2>
+          <h2>📌 Nossos Diferenciais</h2>
           <div className="diferentials-grid">
             <div className="diferential-card">
-              <h3>Forte Base CientÃ­fica</h3>
-              <p>Aliada Ã aplicaÃ§Ã£o prÃ¡tica e resultados reais</p>
+              <h3>Forte Base Científica</h3>
+              <p>Aliada à aplicação prática e resultados reais</p>
             </div>
             <div className="diferential-card">
               <h3>Desenvolvimento Personalizado</h3>
-              <p>SoluÃ§Ãµes conforme a necessidade especÃ­fica do cliente</p>
+              <p>Soluções conforme a necessidade específica do cliente</p>
             </div>
             <div className="diferential-card">
-              <h3>Expertise AvanÃ§ada</h3>
-              <p>Conhecimento profundo em materiais avanÃ§ados</p>
+              <h3>Expertise Avançada</h3>
+              <p>Conhecimento profundo em materiais avançados</p>
             </div>
             <div className="diferential-card">
-              <h3>AtuaÃ§Ã£o ResponsÃ¡vel</h3>
-              <p>Ã‰tica e foco em impacto positivo</p>
+              <h3>Atuação Responsável</h3>
+              <p>Ética e foco em impacto positivo</p>
             </div>
             <div className="diferential-card">
-              <h3>Parcerias EstratÃ©gicas</h3>
-              <p>ColaboraÃ§Ã£o com universidades e centros de pesquisa</p>
+              <h3>Parcerias Estratégicas</h3>
+              <p>Colaboração com universidades e centros de pesquisa</p>
             </div>
             <div className="diferential-card">
               <h3>Metodologia Rigorosa</h3>
@@ -311,8 +305,8 @@ function Home() {
         <div className="cta-content">
           <h2>Transforme Seu Projeto com Nanotecnologia</h2>
           <p>
-            Descubra como as soluÃ§Ãµes inovadoras da CENanoInk podem elevar a
-            performance e eficiÃªncia de sua empresa
+            Descubra como as soluções inovadoras da CENanoInk podem elevar a
+            performance e eficiência de sua empresa
           </p>
           <button className="btn-primary" onClick={() => navigate("/login")}>
             Solicitar Consultoria
