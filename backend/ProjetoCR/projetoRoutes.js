@@ -11,7 +11,6 @@ const {
   atualizarProjeto,
   aprovarProjeto,
   excluirProjeto,
-  uploadArquivo,
   listarArquivos,
   downloadArquivo,
   excluirArquivo,
@@ -19,22 +18,8 @@ const {
   estatisticasProjetos
 } = require('./projetoController');
 
-// Configuração do multer para upload de arquivos
-const uploadsDir = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, uploadsDir);
-  },
-  filename: (req, file, cb) => {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-    const ext = path.extname(file.originalname);
-    cb(null, `projeto-${uniqueSuffix}${ext}`);
-  }
-});
+//chama a função uploadArquivo da pasta fileCR e não da projetoController
+const { uploadArquivo } = require('../FileCR/fileController');
 
 const fileFilter = (req, file, cb) => {
   // Tipos permitidos
@@ -64,13 +49,14 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-const upload = multer({
-  storage,
-  fileFilter,
-  limits: {
-    fileSize: 50 * 1024 * 1024 
-  }
-});
+//guarda na memória e não no disco
+const storage = multer.memoryStorage();
+
+//limite de 50mb
+const limits = { fileSize: 50 * 1024 * 1024 };
+
+//combina tudo 
+const upload = multer({ fileFilter, storage, limits });
 
 // Middleware de tratamento de erro do multer
 const handleMulterError = (err, req, res, next) => {

@@ -493,16 +493,18 @@ const downloadArquivo = async (req, res, next) => {
       });
     }
 
-    const filePath = path.join(__dirname, '..', 'uploads', arquivo.file);
+    // O arquivo está armazenado como Base64 no banco de dados
+    // Converte de volta para buffer binário
+    const fileBuffer = Buffer.from(arquivo.file, 'base64');
     
-    if (!fs.existsSync(filePath)) {
-      return res.status(404).json({
-        success: false,
-        message: 'Arquivo físico não encontrado'
-      });
-    }
-
-    res.download(filePath, arquivo.nomeOriginal || arquivo.file);
+    // Define os headers para download
+    const fileName = arquivo.nomeOriginal || 'arquivo';
+    res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(fileName)}"`);
+    res.setHeader('Content-Type', arquivo.format || 'application/octet-stream');
+    res.setHeader('Content-Length', fileBuffer.length);
+    
+    // Envia o arquivo
+    res.send(fileBuffer);
   } catch (error) {
     next(error);
   }
@@ -535,12 +537,7 @@ const excluirArquivo = async (req, res, next) => {
       });
     }
 
-    // Deletar arquivo físico
-    const filePath = path.join(__dirname, '..', 'uploads', arquivo.file);
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
-    }
-
+    // Deleta o registro do banco (arquivo está armazenado como Base64 no próprio registro)
     await prisma.file.delete({ where: { id: arquivoId } });
 
     res.status(200).json({

@@ -21,13 +21,13 @@ export default function Menu() {
       path: "/",
       permission: null 
     },
-    {
+   {
       id: "profile",
       icon: User,
       title: "Perfil",
       description: "Visualize e edite seu perfil",
       path: "/menu/perfil",
-      permission: "profile:edit"
+      permission: "profile:edit",
     },
     {
       id: "consultoria",

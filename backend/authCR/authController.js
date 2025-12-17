@@ -96,11 +96,7 @@ exports.register = async (req, res) => {
       {
         id: novoUsuario.id,
         email: novoUsuario.email,
-        usuario: novoUsuario.usuario,
-        roles: novoUsuario.userRoles.map(ur => ({
-          id: ur.role.id,
-          nome: ur.role.nome
-        }))
+        usuario: novoUsuario.usuario
       },
       JWT_SECRET,
       { expiresIn: "24h" }
@@ -166,11 +162,7 @@ exports.login = async (req, res) => {
       {
         id: user.id,
         email: user.email,
-        usuario: user.usuario,
-        roles: user.userRoles.map(ur => ({
-          id: ur.role.id,
-          nome: ur.role.nome
-        }))
+        usuario: user.usuario
       },
       JWT_SECRET,
       { expiresIn: "24h" }

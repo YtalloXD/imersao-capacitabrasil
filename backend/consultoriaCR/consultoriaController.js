@@ -29,11 +29,38 @@ const criarConsultoria = async (req, res, next) => {
         telefone,
         empresa,
         descricao,
-        consentimento,
+        consentimento: consentimento === 'true' || consentimento === true,
         status: 'pendente'
       }
     });
 
+    // Salvar arquivos anexados (se houver)
+    const arquivosSalvos = [];
+    if (req.files && req.files.length > 0) {
+      for (const file of req.files) {
+        const base64 = file.buffer.toString('base64');
+        const arquivoSalvo = await prisma.file.create({
+          data: {
+            file: base64,
+            nomeOriginal: file.originalname,
+            format: file.mimetype,
+            tamanho: file.size,
+            tipo: 'consultoria',
+            consultoriaId: consultoria.id,
+            userId: req.user.id // Usuário logado que enviou a consultoria
+          }
+        });
+        arquivosSalvos.push({
+          id: arquivoSalvo.id,
+          nome: arquivoSalvo.nomeOriginal,
+          tamanho: arquivoSalvo.tamanho,
+          formato: arquivoSalvo.format
+        });
+      }
+    }
+
+    // Adiciona info dos arquivos na consultoria para o email
+    consultoria.arquivosAnexados = arquivosSalvos;
 
     const resultadoEmails = await enviarNotificacoes(consultoria);
     
@@ -52,7 +79,8 @@ const criarConsultoria = async (req, res, next) => {
         nome: consultoria.nome,
         email: consultoria.email,
         status: consultoria.status,
-        criadoEm: consultoria.criadoEm
+        criadoEm: consultoria.criadoEm,
+        arquivos: arquivosSalvos
       }
     });
   } catch (error) {
@@ -308,11 +336,97 @@ const deletarConsultoria = async (req, res, next) => {
   }
 };
 
+// Listar arquivos de uma consultoria
+const listarArquivosConsultoria = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    // Verifica se a consultoria existe
+    const consultoria = await prisma.consultoria.findUnique({
+      where: { id }
+    });
+
+    if (!consultoria) {
+      return res.status(404).json({
+        success: false,
+        message: 'Consultoria não encontrada'
+      });
+    }
+
+    const arquivos = await prisma.file.findMany({
+      where: { consultoriaId: id },
+      select: {
+        id: true,
+        nomeOriginal: true,
+        format: true,
+        tamanho: true,
+        criadoEm: true
+      },
+      orderBy: { criadoEm: 'desc' }
+    });
+
+    res.status(200).json({
+      success: true,
+      data: arquivos
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Download de arquivo da consultoria
+const downloadArquivoConsultoria = async (req, res, next) => {
+  try {
+    const { id, arquivoId } = req.params;
+
+    // Verifica se a consultoria existe
+    const consultoria = await prisma.consultoria.findUnique({
+      where: { id }
+    });
+
+    if (!consultoria) {
+      return res.status(404).json({
+        success: false,
+        message: 'Consultoria não encontrada'
+      });
+    }
+
+    // Busca o arquivo
+    const arquivo = await prisma.file.findFirst({
+      where: {
+        id: arquivoId,
+        consultoriaId: id
+      }
+    });
+
+    if (!arquivo) {
+      return res.status(404).json({
+        success: false,
+        message: 'Arquivo não encontrado'
+      });
+    }
+
+    // Converte Base64 para Buffer
+    const fileBuffer = Buffer.from(arquivo.file, 'base64');
+
+    // Define headers para download
+    res.setHeader('Content-Disposition', `attachment; filename="${arquivo.nomeOriginal}"`);
+    res.setHeader('Content-Type', arquivo.format || 'application/octet-stream');
+    res.setHeader('Content-Length', fileBuffer.length);
+
+    res.send(fileBuffer);
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   criarConsultoria,
   listarConsultorias,
   buscarConsultoria,
   atualizarStatus,
   atualizarConsultoria,
-  deletarConsultoria
+  deletarConsultoria,
+  listarArquivosConsultoria,
+  downloadArquivoConsultoria
 };

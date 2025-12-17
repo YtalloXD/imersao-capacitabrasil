@@ -89,12 +89,24 @@ exports.updateUser = async (req, res) => {
   const { id } = req.params;
   const { status, roles } = req.body;
 
+  console.log('=== UPDATE USER ===');
+  console.log('ID:', id);
+  console.log('Body recebido:', req.body);
+  console.log('Status recebido:', status, '| tipo:', typeof status);
+
   try {
+    // Converte status para boolean se necessário
+    const statusBoolean = status === true || status === 'true' || status === 1;
+    
+    console.log('Status convertido:', statusBoolean);
+
     // Atualiza o status do usuário
     const updatedUser = await prisma.user.update({
       where: { id: id },
-      data: { status },
+      data: { status: statusBoolean },
     });
+
+    console.log('Usuário atualizado:', updatedUser.nome, '| Novo status:', updatedUser.status);
 
     if (roles !== undefined && Array.isArray(roles)) {
       await prisma.userRole.deleteMany({
