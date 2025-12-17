@@ -86,6 +86,7 @@ export default function TrocarSenha() {
                 value={senhaAtual}
                 onChange={(e) => setSenhaAtual(e.target.value)}
                 placeholder="••••••••"
+                minLength={6}
                 required
               />
               <span
@@ -108,6 +109,7 @@ export default function TrocarSenha() {
                 value={novaSenha}
                 onChange={(e) => setNovaSenha(e.target.value)}
                 placeholder="••••••••"
+                minLength={6}
                 required
               />
               <span

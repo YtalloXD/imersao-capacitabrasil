@@ -8,7 +8,7 @@
   background: var(--cor-fundo-card);
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  max-width: 1400px;
+  max-width: 750px;
   margin: 0 auto;
   padding: 40px;
 }
@@ -36,6 +36,7 @@
   font-size: 22px;
   margin: 0;
   text-align: left;
+  padding: 5px;
 }
 
 .user-nome {
