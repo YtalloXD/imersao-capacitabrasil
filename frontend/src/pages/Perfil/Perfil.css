@@ -8,7 +8,7 @@
   background: var(--cor-fundo-card);
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  max-width: 750px;
+  max-width: 950px;
   margin: 0 auto;
   padding: 40px;
 }
