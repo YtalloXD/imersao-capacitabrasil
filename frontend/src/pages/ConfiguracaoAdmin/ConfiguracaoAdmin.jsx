@@ -129,10 +129,32 @@ export default function ConfiguracaoAdmin() {
     setCurrentPage(1);
   }, [searchTerm, itemsPerPage]);
 
-  const toggleUserStatus = (userId) => {
+  const toggleUserStatus = async (userId) => {
+    const user = users.find(u => u.id === userId);
+    if (!user) return;
+
+    const newStatus = !user.status;
+    
+    // Atualiza localmente primeiro para feedback imediato
     setUsers((prev) =>
-      prev.map((u) => (u.id === userId ? { ...u, status: !u.status } : u))
+      prev.map((u) => (u.id === userId ? { ...u, status: newStatus } : u))
     );
+
+    try {
+      // Salva imediatamente no backend
+      await api.put(`/users/${userId}`, { 
+        status: newStatus,
+        roles: user.roles
+      });
+      alert(newStatus ? "Usuário ativado com sucesso!" : "Usuário desativado com sucesso!");
+    } catch (err) {
+      console.error("Erro ao alterar status:", err);
+      // Reverte em caso de erro
+      setUsers((prev) =>
+        prev.map((u) => (u.id === userId ? { ...u, status: !newStatus } : u))
+      );
+      alert("Erro ao alterar status do usuário.");
+    }
   };
 
   const toggleRole = (userId, roleId) => {
@@ -282,7 +304,6 @@ export default function ConfiguracaoAdmin() {
                             user.status ? "active" : "inactive"
                           }`}
                           onClick={() => toggleUserStatus(user.id)}
-                          disabled={expandedUserId === user.id}
                         >
                           {user.status ? "Ativo" : "Inativo"}
                         </button>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import api from "../../services/api";
+import "../Login.css";
 import "./RedefinirSenha.css";
 
 export default function RedefinirSenha() {
@@ -35,20 +36,21 @@ export default function RedefinirSenha() {
     setLoading(true);
 
     try {
-      const response = await api.post('/api/reset-password', {
+      const response = await api.post("/api/reset-password", {
         email,
         codigoRecuperacao: codigo,
         novaSenha,
       });
 
-      setSucesso(response.data?.message || 'Senha redefinida com sucesso!');
+      setSucesso(response.data?.message || "Senha redefinida com sucesso!");
       setTimeout(() => {
-        navigate('/login');
+        navigate("/login");
       }, 1500);
     } catch (err) {
-      const errorMessage = err.response?.data?.error || err.message || 'Erro ao redefinir senha.';
+      const errorMessage =
+        err.response?.data?.error || err.message || "Erro ao redefinir senha.";
       setErro(errorMessage);
-      console.error('Erro reset senha:', err);
+      console.error("Erro reset senha:", err);
     } finally {
       setLoading(false);
     }
@@ -86,6 +88,7 @@ export default function RedefinirSenha() {
                 value={novaSenha}
                 onChange={(e) => setNovaSenha(e.target.value)}
                 placeholder="••••••••"
+                minLength={6}
                 required
               />
               <span
@@ -108,13 +111,12 @@ export default function RedefinirSenha() {
                 value={confirmarSenha}
                 onChange={(e) => setConfirmarSenha(e.target.value)}
                 placeholder="••••••••"
+                minLength={6}
                 required
               />
               <span
                 className="toggle-password"
-                onClick={() =>
-                  setShowConfirmPassword(!showConfirmPassword)
-                }
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
               >
                 {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </span>

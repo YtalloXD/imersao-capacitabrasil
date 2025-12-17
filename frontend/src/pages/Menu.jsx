@@ -21,13 +21,13 @@ export default function Menu() {
       path: "/",
       permission: null 
     },
-    {
+   {
       id: "profile",
       icon: User,
       title: "Perfil",
       description: "Visualize e edite seu perfil",
       path: "/menu/perfil",
-      permission: "profile:edit"
+      permission: "profile:edit",
     },
     {
       id: "consultoria",
@@ -60,6 +60,14 @@ export default function Menu() {
       description: "Gerencie usuários e permissões",
       path: "/menu/config-admin",
       permission: "users:view_all" 
+    },
+    {
+      id: "projetos",
+      icon: FileText,
+      title: "Projetos",
+      description: "Gerencie seus projetos de P&D",
+      path: "/menu/projetos",
+      permission: "projects:view_own" 
     }
   ];
 

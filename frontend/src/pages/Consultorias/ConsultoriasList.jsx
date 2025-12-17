@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Search, ChevronDown, Edit2, Clock, AlertCircle, ArrowLeft, CheckCircle, Zap, X as XIcon, FileText, Calendar } from "lucide-react";
+import { Search, ChevronDown, Edit2, Clock, AlertCircle, ArrowLeft, CheckCircle, Zap, X as XIcon, FileText, Calendar, Download, Paperclip } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import api from "../../services/api";
 import { hasPermission } from "../../utils/permissionsHelper";
@@ -24,6 +24,8 @@ export default function ConsultoriasList({ userOnly = false }) {
   const [showMudarStatusModal, setShowMudarStatusModal] = useState(false);
   const [selectedConsultoriaForStatus, setSelectedConsultoriaForStatus] = useState(null);
   const [expandedConsultoria, setExpandedConsultoria] = useState(null);
+  const [arquivosConsultoria, setArquivosConsultoria] = useState({});
+  const [loadingArquivos, setLoadingArquivos] = useState({});
 
   const currentUser = api.auth.getCurrentUser();
   const canManageConsultorias = hasPermission(currentUser, "consultations:update");
@@ -95,6 +97,59 @@ export default function ConsultoriasList({ userOnly = false }) {
 
   const toggleExpandConsultoria = (id) => {
     setExpandedConsultoria(expandedConsultoria === id ? null : id);
+    // Carregar arquivos quando expandir
+    if (expandedConsultoria !== id) {
+      fetchArquivosConsultoria(id);
+    }
+  };
+
+  const fetchArquivosConsultoria = async (consultoriaId) => {
+    if (arquivosConsultoria[consultoriaId]) return; // Já carregou
+    
+    setLoadingArquivos(prev => ({ ...prev, [consultoriaId]: true }));
+    try {
+      const response = await api.get(`/api/consultorias/${consultoriaId}/arquivos`);
+      setArquivosConsultoria(prev => ({
+        ...prev,
+        [consultoriaId]: response.data.data || []
+      }));
+    } catch (error) {
+      console.error("Erro ao buscar arquivos:", error);
+      setArquivosConsultoria(prev => ({
+        ...prev,
+        [consultoriaId]: []
+      }));
+    } finally {
+      setLoadingArquivos(prev => ({ ...prev, [consultoriaId]: false }));
+    }
+  };
+
+  const handleDownloadArquivo = async (consultoriaId, arquivoId, nomeOriginal) => {
+    try {
+      const response = await api.get(
+        `/api/consultorias/${consultoriaId}/arquivos/${arquivoId}/download`,
+        { responseType: 'blob' }
+      );
+      
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', nomeOriginal || 'arquivo');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Erro ao baixar arquivo:", error);
+      alert("Erro ao baixar arquivo");
+    }
+  };
+
+  const formatFileSize = (bytes) => {
+    if (!bytes) return '0 KB';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
   };
 
   const getStatusIcon = (status) => {
@@ -322,6 +377,44 @@ export default function ConsultoriasList({ userOnly = false }) {
                               </span>
                             </div>
                           )}
+
+                          {/* Seção de Arquivos Anexados */}
+                          <div className="arquivos-section">
+                            <h4>
+                              <Paperclip size={16} />
+                              Arquivos Anexados
+                            </h4>
+                            {loadingArquivos[consultoria.id] ? (
+                              <p className="loading-arquivos">Carregando arquivos...</p>
+                            ) : arquivosConsultoria[consultoria.id]?.length > 0 ? (
+                              <ul className="arquivos-list">
+                                {arquivosConsultoria[consultoria.id].map((arquivo) => (
+                                  <li key={arquivo.id} className="arquivo-item">
+                                    <div className="arquivo-info">
+                                      <FileText size={16} />
+                                      <span className="arquivo-nome">{arquivo.nomeOriginal}</span>
+                                      <span className="arquivo-tamanho">
+                                        ({formatFileSize(arquivo.tamanho)})
+                                      </span>
+                                    </div>
+                                    <button
+                                      className="btn-download-arquivo"
+                                      onClick={() => handleDownloadArquivo(
+                                        consultoria.id,
+                                        arquivo.id,
+                                        arquivo.nomeOriginal
+                                      )}
+                                      title="Baixar arquivo"
+                                    >
+                                      <Download size={16} />
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <p className="sem-arquivos">Nenhum arquivo anexado</p>
+                            )}
+                          </div>
                         </div>
                       )}
                     </div>

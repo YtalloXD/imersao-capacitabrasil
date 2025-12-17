@@ -17,6 +17,9 @@ import ConfiguracaoAdmin from "./pages/ConfiguracaoAdmin/ConfiguracaoAdmin";
 import FormConsultoria from "./pages/FormConsultoria/FormConsultoria";
 import ConsultoriasList from "./pages/Consultorias/ConsultoriasList";
 import Home from "./pages/homePages/Home";
+import ProjectsScreen from "./pages/Projetos/ProjectsScreen"
+import TrocarSenha from "./pages/TrocarSenha/TrocarSenha"
+import Perfil from "./pages/Perfil/Perfil"
 
 function App() {
   return (
@@ -49,6 +52,14 @@ function App() {
         <Route path="/recuperar-senha" element={<RecuperarSenha />} />
         <Route path="/verificar-codigo" element={<CodigoVerificacao />} />
         <Route path="/redefinir-senha" element={<RedefinirSenha />} />
+        <Route
+          path="/menu/perfil/trocar-senha"
+          element={
+            <ProtectedRoute>
+              <TrocarSenha />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/menu"
@@ -93,6 +104,24 @@ function App() {
               <ConfiguracaoAdmin />
             </ProtectedRoute>
           }
+        />
+
+        <Route
+          path="/menu/perfil"
+          element={
+            <ProtectedRoute requiredPermission="profile:edit">
+              <Perfil />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route 
+        path="/menu/projetos"
+        element={
+          <ProtectedRoute requiredPermission={"projects:view_own"}>
+            <ProjectsScreen/>
+          </ProtectedRoute>
+        }
         />
 
         <Route path="*" element={<Navigate to="/" replace />} />
