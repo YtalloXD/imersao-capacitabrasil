@@ -35,7 +35,7 @@ function Navbar() {
     <nav className={`navbar ${hidden ? "navbar_hidden" : ""}`}>
       <div className="navbar_left">
         <div className="navbar_logo">
-          <img src="/logo.png" alt="Logo" className="navbar_logo_img" />
+          <img src="/react.svg" alt="Logo" className="navbar_logo_img" />
         </div>
       </div>
 
