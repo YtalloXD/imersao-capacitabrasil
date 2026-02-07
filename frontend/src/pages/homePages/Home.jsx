@@ -380,7 +380,7 @@ function Home() {
               className="btn-secondary"
               onClick={() =>
                 document
-                  .getElementById("servicos")
+                  .getElementById("imagens")
                   ?.scrollIntoView({ behavior: "smooth" })
               }
             >
@@ -501,7 +501,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="services-section" id="servicos">
+      <section className="services-section" id="imagens">
         <div className="services-header">
           <h2>[Título da seção de serviços]</h2>
           <p>[Descrição geral dos serviços oferecidos]</p>
@@ -555,7 +555,7 @@ function Home() {
         </div>
       </section>
 
-      <section id="Fale conosco" className="contact-section">
+      <section id="fale-conosco" className="contact-section">
         <Contato />
       </section>
 

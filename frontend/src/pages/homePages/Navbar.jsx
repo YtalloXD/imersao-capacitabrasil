@@ -45,10 +45,10 @@ function Navbar() {
             <a href="/home">Início</a>
           </li>
           <li>
-            <a href="#servicos">Imagens</a>
+            <a href="#imagens">Imagens</a>
           </li>
           <li>
-            <a href="#Fale conosco">Fale conosco</a>
+            <a href="#fale-conosco">Fale conosco</a>
           </li>
         </ul>
       </div>

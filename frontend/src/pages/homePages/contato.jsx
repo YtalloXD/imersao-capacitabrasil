@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import './contato.css';
+import { useState } from "react";
+import "./Contato.css";
 
 export default function Contato() {
   const [formData, setFormData] = useState({
-    nome: '',
-    email: '',
-    assunto: '',
-    mensagem: ''
+    nome: "",
+    email: "",
+    assunto: "",
+    mensagem: "",
   });
 
   const handleChange = (e) => {
@@ -15,8 +15,10 @@ export default function Contato() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`Mensagem enviada!\n\nNome: ${formData.nome}\nE-mail: ${formData.email}\nAssunto: ${formData.assunto}\nMensagem: ${formData.mensagem}`);
-    setFormData({ nome: '', email: '', assunto: '', mensagem: '' });
+    alert(
+      `Mensagem enviada!\n\nNome: ${formData.nome}\nE-mail: ${formData.email}\nAssunto: ${formData.assunto}\nMensagem: ${formData.mensagem}`,
+    );
+    setFormData({ nome: "", email: "", assunto: "", mensagem: "" });
   };
 
   return (
