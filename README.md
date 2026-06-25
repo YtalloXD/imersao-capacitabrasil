@@ -4,7 +4,7 @@
 
 ## 📋 Sobre o Projeto
 
-O repositório contém uma plataforma completa de gestão de consultorias, desenvolvida como um projeto de imersão técnica. O sistema permite gerenciar consultorias, projetos, usuários e suas respectivas permissões de forma integrada e intuitiva.
+O repositório contém uma plataforma completa de gestão de consultorias, desenvolvida como um projeto de imersão técnica para uma empresa anônima em Fortaleza. O sistema permite gerenciar consultorias, projetos, usuários e suas respectivas permissões de forma integrada e intuitiva.
 
 A aplicação foi construída com uma arquitetura moderna separando Front-End e Back-End, proporcionando uma experiência de usuário responsiva e uma API robusta e escalável.
 
@@ -50,6 +50,14 @@ A aplicação foi construída com uma arquitetura moderna separando Front-End e 
 - ✅ Gerenciamento de usuários
 - ✅ Controle de permissões
 
+## 🔒 Segurança
+
+- ✅ Senhas são hashadas antes de serem armazenadas
+- ✅ Autenticação via JWT com expiração de tokens
+- ✅ Validação de entrada em todas as rotas
+- ✅ Proteção contra CSRF
+- ✅ Controle de acesso baseado em roles (RBAC)
+
 ## 🛠️ Tecnologias Utilizadas
 
 ### Backend
@@ -57,7 +65,7 @@ A aplicação foi construída com uma arquitetura moderna separando Front-End e 
 - **Node.js** - Ambiente de execução JavaScript no servidor
 - **Express.js** - Framework web para construção de APIs REST
 - **Prisma** - ORM (Object-Relational Mapping) para gerenciamento do banco de dados
-- **PostgreSQL/MySQL** - Banco de dados relacional (configurável via Prisma)
+- **PostgreSQL** - Banco de dados relacional (configurável via Prisma)
 - **JWT** - JSON Web Tokens para autenticação e autorização
 - **Nodemailer/SMTP** - Serviço de email para recuperação de senha
 
@@ -178,17 +186,17 @@ http://localhost:5173
 ### Backend (.env)
 
 ```env
-DATABASE_URL=postgresql://user:password@localhost:5432/guerreiros_saiyajin
-JWT_SECRET=sua_chave_secreta_muito_segura
-JWT_EXPIRATION=24h
+DATABASE_URL="URLDoBancoDeDados"
 
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=seu_email@gmail.com
-SMTP_PASSWORD=sua_senha_app
+#Para gerar o JWT_SECRET, use o comando "node -e "console.log(require('crypto').randomBytes(32).toString('hex'))""
+JWT_SECRET="ChaveSecretaDoJWT"
 
-PORT=5000
-NODE_ENV=development
+EMAIL_SERVICE=gmail
+EMAIL_USER=EmailDoAdmin
+EMAIL_PASSWORD=SenhaDoEmail
+EMAIL_FROM_NAME=NomeDoEmail
+EMAIL_ADMIN=EmailDoAdmin
+FRONTEND_URL=http://localhost:5173
 ```
 
 ## 👥 Integrantes do Projeto
@@ -222,14 +230,6 @@ npm run build          # Cria build para produção
 npm run preview        # Visualiza o build de produção localmente
 npm run lint           # Executa linter do código
 ```
-
-## 🔒 Segurança
-
-- ✅ Senhas são hashadas antes de serem armazenadas
-- ✅ Autenticação via JWT com expiração de tokens
-- ✅ Validação de entrada em todas as rotas
-- ✅ Proteção contra CSRF
-- ✅ Controle de acesso baseado em roles (RBAC)
 
 ## 🐛 Troubleshooting
 
