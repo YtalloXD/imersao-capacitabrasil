@@ -4,7 +4,7 @@
 
 ## 📋 Sobre o Projeto
 
-O repositório contém uma plataforma completa de gestão de consultorias, desenvolvida como um projeto de imersão técnica para uma empresa anônima em Fortaleza. O sistema permite gerenciar consultorias, projetos, usuários e suas respectivas permissões de forma integrada e intuitiva.
+O repositório contém uma plataforma completa de gestão de consultorias, desenvolvida como um projeto de imersão técnica para uma empresa anônima de Fortaleza. O sistema permite gerenciar consultorias, projetos, usuários e suas respectivas permissões de forma integrada e intuitiva.
 
 A aplicação foi construída com uma arquitetura moderna separando Front-End e Back-End, proporcionando uma experiência de usuário responsiva e uma API robusta e escalável.
 
