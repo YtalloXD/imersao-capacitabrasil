@@ -4,6 +4,8 @@
 
 ## 📷 Screenshots do Site
 <img width="1873" height="913" alt="image" src="https://github.com/user-attachments/assets/16f804b8-402f-4855-9851-35d5fe79724b" />
+<img width="802" height="903" alt="image" src="https://github.com/user-attachments/assets/1143bf90-1880-4326-b08b-f9ea12be0108" />
+<img width="1455" height="762" alt="image" src="https://github.com/user-attachments/assets/7db14ea7-a767-418f-a67d-94120569a373" />
 
 
 ## 📋 Sobre o Projeto
