@@ -327,7 +327,7 @@
 // export default Home;
 
 import Navbar from "./Navbar.jsx";
-import Contato from "./contato.jsx";
+import Contato from "./Contato.jsx";
 import Footer from "./Footer.jsx";
 import PopularServicesCarousel from "./PopularServicesCarousel";
 import {
