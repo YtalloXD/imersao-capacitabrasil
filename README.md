@@ -2,6 +2,10 @@
 
 ![Status](https://img.shields.io/badge/Status-Concluído-green)
 
+## 📷 Screenshots do Site
+<img width="1873" height="913" alt="image" src="https://github.com/user-attachments/assets/16f804b8-402f-4855-9851-35d5fe79724b" />
+
+
 ## 📋 Sobre o Projeto
 
 O repositório contém uma plataforma completa de gestão de consultorias, desenvolvida como um projeto de imersão técnica para uma empresa anônima de Fortaleza. O sistema permite gerenciar consultorias, projetos, usuários e suas respectivas permissões de forma integrada e intuitiva.
